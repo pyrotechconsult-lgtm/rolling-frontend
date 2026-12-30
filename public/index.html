@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolling mill desk</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' __API_ORIGIN__; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<header id="top">
+  <div class="brand"><img src="icon.svg" alt="" width="30" height="30"><div><b>Rolling mill desk</b><span id="wm">Simulation, not plant data</span></div></div>
+  <div class="seg" role="group" aria-label="Route"><button type="button" data-mode="hot" aria-pressed="true">Hot strip</button><button type="button" data-mode="cold" aria-pressed="false">Cold tandem</button></div>
+  <div id="conn" role="status"><i></i><span>Connecting</span></div>
+  <button type="button" id="warn" class="ghost" aria-live="polite">No warnings</button>
+  <button type="button" id="run" class="primary">Run simulation</button>
+  <button type="button" id="theme" class="ghost">Dark</button>
+</header>
+<div id="ribbon" aria-label="Strip from entry to coiler"></div>
+<div id="body"><nav id="nav" aria-label="Screens"></nav><main id="main" tabindex="-1"></main></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>This desk needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body></html>

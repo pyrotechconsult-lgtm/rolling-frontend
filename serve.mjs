@@ -1,0 +1,4 @@
+// Minimal static server for local checks: node serve.mjs [port]
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
+const port = +(process.argv[2] || 5173), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain' };
+createServer(async (q, r) => { const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, ''); try { const f = join('dist', p === '/' ? 'index.html' : p); r.writeHead(200, { 'content-type': T[extname(f)] || 'application/octet-stream' }).end(await readFile(f)); } catch { r.writeHead(404).end('not found'); } }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));
